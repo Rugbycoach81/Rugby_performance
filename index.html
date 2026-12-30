@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10251d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Rugby Perf">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Rugby Performance</title>
+<style>
+:root{--bg:#f3f5f2;--ink:#17231d;--muted:#6b776f;--green:#153c2c;--lime:#c8ed70;--card:#fff;--line:#e2e8e2;--red:#b64b42}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:82px}
+header{background:var(--green);color:white;padding:22px 18px 18px;padding-top:calc(22px + env(safe-area-inset-top));border-radius:0 0 22px 22px}
+.brand{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#c8ed70;font-weight:800}.headrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px}h1{font-size:25px;margin:0}.sub{color:#d5e0d9;font-size:13px;margin-top:5px}
+main{max-width:760px;margin:auto;padding:16px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{background:none;color:#657168;padding:7px 5px;font-size:11px;min-width:60px}.tabs button.active{color:var(--green);font-weight:800}
+button{border:0;border-radius:12px;background:var(--green);color:#fff;padding:11px 14px;font-weight:700;font-size:14px;cursor:pointer}button.secondary{background:#e8eee8;color:var(--green)}button.danger{background:#fae9e7;color:var(--red)}button.small{padding:7px 10px;font-size:12px}
+.row{display:flex;gap:9px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1}
+h2{font-size:19px;margin:8px 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 2px 9px #10251d08}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#f5f8f4;border-radius:13px;padding:12px}.stat strong{display:block;font-size:24px}.stat span{font-size:11px;color:var(--muted)}
+label{display:block;font-size:12px;color:#58665d;font-weight:700;margin:11px 0 5px}input,select{width:100%;border:1px solid #dce4dc;border-radius:10px;padding:11px;background:#fff;color:var(--ink);font-size:15px}input[type=number]{font-variant-numeric:tabular-nums}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.field.full{grid-column:1/-1}
+.player{display:flex;align-items:center;gap:11px}.avatar{width:42px;height:42px;border-radius:13px;background:#e6efdf;color:var(--green);display:grid;place-items:center;font-weight:900}.playerinfo{flex:1;min-width:0}.playerinfo b{display:block}.playerinfo small{color:var(--muted)}
+.score{font-size:23px;font-weight:900;color:var(--green);min-width:48px;text-align:right}.pill{font-size:11px;background:#edf3e9;color:#315b3e;padding:5px 8px;border-radius:20px;white-space:nowrap}
+.empty{text-align:center;padding:28px 15px;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}
+.hidden{display:none!important}.sectiontitle{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.metricrow{display:grid;grid-template-columns:1fr 92px 92px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #eef1ed}.metricrow:last-child{border:0}.metricrow label{margin:0;font-size:13px}.metricrow input{padding:8px;text-align:center}
+.notice{background:#f0f5e8;border-left:3px solid #91b84d;padding:11px;border-radius:8px;font-size:12px;color:#43533f;line-height:1.45}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:650px){main{padding:22px}.grid{grid-template-columns:repeat(4,1fr)}.tabs{position:sticky;top:0;bottom:auto;justify-content:center;gap:28px}.tabs button{font-size:13px}}
+</style></head>
+<body>
+<header><div class="brand">Performance rugby · Staff</div><div class="headrow"><div><h1>Rugby Performance</h1><div class="sub">Ton équipe. Tes données. Ta progression.</div></div><div style="font-size:30px">🏉</div></div></header>
+<main>
+<section id="dashboard">
+ <div class="sectiontitle"><h2>Vue d'ensemble</h2><span class="pill" id="seasonLabel">Saison en cours</span></div>
+ <div class="grid">
+  <div class="stat"><strong id="countPlayers">0</strong><span>JOUEURS</span></div>
+  <div class="stat"><strong id="countMatches">0</strong><span>NOTES SAISIES</span></div>
+  <div class="stat"><strong id="avgScore">—</strong><span>MOYENNE ÉQUIPE</span></div>
+  <div class="stat"><strong id="recentScore">—</strong><span>5 DERNIERS MATCHS*</span></div>
+ </div>
+ <div class="notice">* Moyenne des notes individuelles disponibles sur les cinq matchs les plus récents. Une note est indicative si les occasions sont trop peu nombreuses.</div>
+ <div class="sectiontitle"><h2>Dernières évaluations</h2><button class="small" onclick="showTab('entry')">+ Saisir un match</button></div>
+ <div id="recentList"></div>
+ <div class="sectiontitle"><h2>Meilleurs scores par poste</h2></div><div id="leaders"></div>
+</section>
+<section id="roster" class="hidden">
+ <div class="sectiontitle"><h2>Effectif</h2><button onclick="openPlayerForm()">+ Ajouter</button></div>
+ <div class="tiny">Crée les fiches des 23 joueurs. Le numéro et le poste sont modifiables.</div>
+ <div id="rosterList"></div>
+</section>
+<section id="entry" class="hidden">
+ <h2>Saisie après-match</h2>
+ <div class="card">
+  <div class="formgrid">
+   <div class="field"><label>Date du match</label><input id="matchDate" type="date"></div>
+   <div class="field"><label>Adversaire</label><input id="opponent" placeholder="Nom de l'adversaire"></div>
+   <div class="field"><label>Joueur</label><select id="entryPlayer"></select></div>
+   <div class="field"><label>Poste joué</label><select id="entryPosition"><option>9</option><option>10</option><option>12</option><option>13</option><option>11</option><option>14</option><option>15</option></select></div>
+   <div class="field"><label>Temps de jeu (minutes)</label><input id="minutes" type="number" min="1" max="80" value="80"></div>
+   <div class="field"><label>Statut</label><select id="starter"><option value="Titulaire">Titulaire</option><option value="Remplaçant">Remplaçant</option></select></div>
+  </div>
+ </div>
+ <div class="card"><div class="row between"><h3 id="statsTitle">Statistiques du poste</h3><span class="pill" id="positionFamily">Charnière</span></div><div class="tiny">Saisis les actions réussies et manquées. Laisse à zéro si aucune occasion.</div><div id="statsFields"></div></div>
+ <div class="card"><div class="notice">La note exclut les domaines sans occasion et redistribue leurs pondérations. Les franchissements et plaquages subis restent des indicateurs de contexte, pas des points automatiques.</div><div id="preview" class="tiny" style="margin-top:10px">La note sera calculée à l'enregistrement.</div></div>
+ <button style="width:100%" onclick="saveEntry()">Enregistrer l'évaluation</button>
+</section>
+<section id="rankings" class="hidden">
+ <h2>Classements par poste</h2><label>Poste</label><select id="rankPosition" onchange="renderRankings()"><option>9</option><option>10</option><option>12</option><option>13</option><option>11</option><option>14</option><option>15</option></select>
+ <div id="rankingList"></div><hr><h2>Comparaison des statuts</h2><div id="statusCompare"></div>
+</section>
+<section id="settings" class="hidden">
+ <h2>Gestion des données</h2>
+ <div class="card"><h3>Exporter les évaluations</h3><p class="tiny">Télécharge un fichier CSV compatible avec Excel.</p><button onclick="exportCSV()">Exporter CSV</button></div>
+ <div class="card"><h3>Sauvegarde complète</h3><p class="tiny">Conserve une copie de ton effectif et de tes matchs. À importer sur un autre appareil pour transférer les données.</p><div class="actions"><button onclick="exportBackup()">Exporter sauvegarde</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importer sauvegarde</button><input id="importFile" type="file" accept="application/json" class="hidden" onchange="importBackup(event)"></div></div>
+ <div class="card"><h3>Rapport imprimable</h3><p class="tiny">Ouvre une version imprimable du tableau de bord, que tu peux enregistrer en PDF.</p><button onclick="window.print()">Imprimer / PDF</button></div>
+ <div class="card"><h3>À propos des notes</h3><p class="tiny">Version initiale : score sur 10 calculé à partir de taux d'efficacité. Les pondérations sont des valeurs de départ à ajuster avec le staff après quelques matchs. Le score n'est pas une vérité absolue : consulte toujours les volumes, le temps de jeu et la fiabilité.</p></div>
+ <div class="card"><button class="danger" onclick="clearAll()">Effacer toutes les données</button></div>
+</section>
+</main>
+<nav class="tabs">
+<button class="active" data-tab="dashboard" onclick="showTab('dashboard')">⌂<br>Accueil</button>
+<button data-tab="roster" onclick="showTab('roster')">♙<br>Effectif</button>
+<button data-tab="entry" onclick="showTab('entry')">＋<br>Saisie</button>
+<button data-tab="rankings" onclick="showTab('rankings')">▤<br>Classements</button>
+<button data-tab="settings" onclick="showTab('settings')">⚙<br>Données</button>
+</nav>
+<div id="modal" class="hidden" style="position:fixed;inset:0;background:#0008;z-index:10;padding:18px;overflow:auto"><div class="card" style="max-width:500px;margin:50px auto"><div class="row between"><h2>Fiche joueur</h2><button class="secondary small" onclick="closeModal()">Fermer</button></div><label>Nom du joueur</label><input id="playerName" placeholder="Prénom Nom"><div class="formgrid"><div><label>Numéro</label><input id="playerNumber" type="number" min="1" max="99"></div><div><label>Poste principal</label><select id="playerPosition"><option>9</option><option>10</option><option>12</option><option>13</option><option>11</option><option>14</option><option>15</option></select></div></div><div class="actions" style="margin-top:15px"><button onclick="savePlayer()">Enregistrer</button><button id="deletePlayer" class="danger hidden" onclick="removePlayer()">Supprimer</button></div></div></div>
+<script>
+const KEY='rugby-performance-v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"players":[],"matches":[]}'), editingId=null;
+const defs={
+ '9':{family:'Charnière',metrics:[['pass_ok','Passes réussies','pass_miss','Passes manquées'],['kick_pos','Jeu au pied positif','kick_neg','Jeu au pied négatif'],['tackle_ok','Plaquages réussis','tackle_miss','Plaquages manqués'],['duel_win','Duels gagnés','duel_loss','Duels perdus'],['breaks','Franchissements',null,null],['fouls','Fautes',null,null]],weights:{passes:.25,kicks:.25,tackles:.25,duels:.15,discipline:.10}},
+ '10':{family:'Charnière',metrics:[['pass_ok','Passes réussies','pass_miss','Passes manquées'],['kick_pos','Jeu au pied positif','kick_neg','Jeu au pied négatif'],['tackle_ok','Plaquages réussis','tackle_miss','Plaquages manqués'],['duel_win','Duels gagnés','duel_loss','Duels perdus'],['breaks','Franchissements',null,null],['fouls','Fautes',null,null]],weights:{passes:.25,kicks:.25,tackles:.25,duels:.15,discipline:.10}},
+ '12':{family:'Centres',metrics:[['tackle_ok','Plaquages réussis','tackle_miss','Plaquages manqués'],['tackles_faced','Plaquages subis',null,null],['breaks','Franchissements',null,null],['duel_win','Duels gagnés','duel_loss','Duels perdus'],['pass_ok','Passes réussies','pass_miss','Passes manquées'],['fouls','Fautes',null,null]],weights:{tackles:.30,passes:.20,duels:.25,breaks:.15,discipline:.10}},
+ '13':{family:'Centres',metrics:[['tackle_ok','Plaquages réussis','tackle_miss','Plaquages manqués'],['tackles_faced','Plaquages subis',null,null],['breaks','Franchissements',null,null],['duel_win','Duels gagnés','duel_loss','Duels perdus'],['pass_ok','Passes réussies','pass_miss','Passes manquées'],['fouls','Fautes',null,null]],weights:{tackles:.30,passes:.20,duels:.25,breaks:.15,discipline:.10}},
+ '11':{family='Arrières',metrics:[['tackle_ok','Plaquages réussis','tackle_miss','Plaquages manqués'],['aerial_ok','Ballons aériens récupérés','aerial_lost','Ballons aériens perdus'],['kick_pos','Jeu au pied positif','kick_neg','Jeu au pied négatif'],['breaks','Franchissements',null,null],['duel_win','Duels gagnés','duel_loss','Duels perdus'],['fouls','Fautes',null,null]],weights:{tackles:.20,aerial:.25,kicks:.20,duels:.20,breaks:.05,discipline:.10}},
+ '14':{family:'Arrières',metrics:[['tackle_ok','Plaquages réussis','tackle_miss','Plaquages manqués'],['aerial_ok','Ballons aériens récupérés','aerial_lost','Ballons aériens perdus'],['kick_pos','Jeu au pied positif','kick_neg','Jeu au pied négatif'],['breaks','Franchissements',null,null],['duel_win','Duels gagnés','duel_loss','Duels perdus'],['fouls','Fautes',null,null]],weights:{tackles:.20,aerial:.25,kicks:.20,duels:.20,breaks:.05,discipline:.10}},
+ '15':{family:'Arrières',metrics:[['tackle_ok','Plaquages réussis','tackle_miss','Plaquages manqués'],['aerial_ok','Ballons aériens récupérés','aerial_lost','Ballons aériens perdus'],['kick_pos','Jeu au pied positif','kick_neg','Jeu au pied négatif'],['breaks','Franchissements',null,null],['duel_win','Duels gagnés','duel_loss','Duels perdus'],['fouls','Fautes',null,null]],weights:{tackles:.20,aerial:.25,kicks:.20,duels:.20,breaks:.05,discipline:.10}}
+};
+const metricGroups={pass_ok:'passes',pass_miss:'passes',kick_pos:'kicks',kick_neg:'kicks',tackle_ok:'tackles',tackle_miss:'tackles',duel_win:'duels',duel_loss:'duels',aerial_ok:'aerial',aerial_lost:'aerial'};
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function showTab(id){document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='dashboard')renderDashboard();if(id==='roster')renderRoster();if(id==='entry')setupEntry();if(id==='rankings')renderRankings()}
+function scoreFor(pos,s){
+ const d=defs[pos], ratios={};let used=0,weighted=0,domains=0,opps=0;
+ const ratio=(a,b)=>{let n=(s[a]||0)+(s[b]||0);if(n===0)return null;opps+=n;return (s[a]||0)/n};
+ const add=(name,val)=>{if(val===null)return;weighted+=val*d.weights[name];used+=d.weights[name];domains++};
+ if(d.family==='Charnière'||d.family==='Centres'||d.family==='Arrières'){
+  add('tackles',ratio('tackle_ok','tackle_miss'));
+  if(d.family==='Charnière'||d.family==='Centres')add('passes',ratio('pass_ok','pass_miss'));
+  if(d.family==='Charnière'||d.family==='Arrières')add('kicks',ratio('kick_pos','kick_neg'));
+  if(d.family==='Arrières')add('aerial',ratio('aerial_ok','aerial_lost'));
+  add('duels',ratio('duel_win','duel_loss'));
+  if(d.weights.breaks){let b=s.breaks||0; if(b>0){add('breaks',Math.min(1,b/3));opps+=b}}
+  // Discipline starts at 100%; penalty is contextual and capped for the match.
+  let f=s.fouls||0;add('discipline',Math.max(0,1-f/5));
+ }
+ if(!used)return {score:null,domains:0,opps:0,confidence:'Données insuffisantes'};
+ let score=10*weighted/used;
+ let confidence=domains>=4&&opps>=8?'Bonne':domains>=3&&opps>=4?'Moyenne':'Limitée';
+ return {score:Math.round(score*10)/10,domains,opps,confidence};
+}
+function getStatsFields(pos){let d=defs[pos];document.getElementById('positionFamily').textContent=d.family;document.getElementById('statsTitle').textContent='Statistiques · poste '+pos;document.getElementById('statsFields').innerHTML=d.metrics.map(m=>`<div class="metricrow"><label>${m[1]}</label><input aria-label="${m[1]}" type="number" min="0" value="0" id="s_${m[0]}">${m[2]?`<input aria-label="${m[3]}" type="number" min="0" value="0" id="s_${m[2]}">`:'<span class="tiny">actions</span>'}</div>`).join('');}
+function setupEntry(){let sel=document.getElementById('entryPlayer');sel.innerHTML=db.players.map(p=>`<option value="${p.id}">${esc(p.name)} · #${p.number||'—'}</option>`).join('');if(!db.players.length)sel.innerHTML='<option value="">Ajoute d’abord les joueurs</option>';let pos=document.getElementById('entryPosition');if(sel.value){let p=db.players.find(x=>x.id===sel.value);if(p)pos.value=p.position}getStatsFields(pos.value);pos.onchange=()=>getStatsFields(pos.value);sel.onchange=()=>{let p=db.players.find(x=>x.id===sel.value);if(p){pos.value=p.position;getStatsFields(pos.value)}};document.getElementById('matchDate').value ||= new Date().toISOString().slice(0,10)}
+function saveEntry(){let player=db.players.find(p=>p.id===document.getElementById('entryPlayer').value);if(!player){alert('Ajoute d’abord au moins un joueur.');return}let pos=document.getElementById('entryPosition').value,stats={};defs[pos].metrics.forEach(m=>{stats[m[0]]=Number(document.getElementById('s_'+m[0])?.value||0);if(m[2])stats[m[2]]=Number(document.getElementById('s_'+m[2])?.value||0)});let result=scoreFor(pos,stats);if(result.score===null){alert('Aucune occasion saisie : ajoute les statistiques du joueur.');return}db.matches.push({id:crypto.randomUUID(),date:document.getElementById('matchDate').value,opponent:document.getElementById('opponent').value||'Adversaire',playerId:player.id,playerName:player.name,position:pos,minutes:Number(document.getElementById('minutes').value||0),status:document.getElementById('starter').value,stats,result});persist();alert(`Évaluation enregistrée : ${result.score}/10 · fiabilité ${result.confidence}`);document.getElementById('opponent').value='';showTab('dashboard')}
+function openPlayerForm(id){editingId=id||null;let p=db.players.find(x=>x.id===id);document.getElementById('playerName').value=p?.name||'';document.getElementById('playerNumber').value=p?.number||'';document.getElementById('playerPosition').value=p?.position||'9';document.getElementById('deletePlayer').classList.toggle('hidden',!p);document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function savePlayer(){let name=document.getElementById('playerName').value.trim();if(!name){alert('Indique le nom du joueur.');return}let p={id:editingId||crypto.randomUUID(),name,number:Number(document.getElementById('playerNumber').value||0),position:document.getElementById('playerPosition').value};if(editingId)db.players=db.players.map(x=>x.id===editingId?p:x);else db.players.push(p);persist();closeModal();renderRoster()}
+function removePlayer(){if(!confirm('Supprimer ce joueur et ses évaluations ?'))return;db.matches=db.matches.filter(m=>m.playerId!==editingId);db.players=db.players.filter(p=>p.id!==editingId);persist();closeModal();renderRoster()}
+function playerMatches(id,pos){return db.matches.filter(m=>m.playerId===id&&(!pos||m.position===pos)).sort((a,b)=>b.date.localeCompare(a.date))}
+function avg(arr){let x=arr.filter(n=>n!==null&&n!==undefined);return x.length?x.reduce((a,b)=>a+b,0)/x.length:null}
+function renderRoster(){let el=document.getElementById('rosterList');if(!db.players.length){el.innerHTML='<div class="card empty"><b>Aucun joueur pour le moment</b>Ajoute ton premier joueur pour commencer à créer l’effectif.<br><br><button onclick="openPlayerForm()">Ajouter un joueur</button></div>';return}el.innerHTML=db.players.slice().sort((a,b)=>a.number-b.number).map(p=>{let ms=playerMatches(p.id),a=avg(ms.map(m=>m.result.score));return `<div class="card row"><div class="avatar">${p.number||'—'}</div><div class="playerinfo"><b>${esc(p.name)}</b><small>Poste ${p.position} · ${ms.length} match(s)</small></div><div class="score">${a===null?'—':a.toFixed(1)}</div><button class="secondary small" onclick="openPlayerForm('${p.id}')">Modifier</button></div>`}).join('')}
+function renderDashboard(){document.getElementById('countPlayers').textContent=db.players.length;document.getElementById('countMatches').textContent=db.matches.length;let scores=db.matches.map(m=>m.result.score);document.getElementById('avgScore').textContent=avg(scores)?.toFixed(1)||'—';let last=db.matches.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);document.getElementById('recentScore').textContent=avg(last.map(m=>m.result.score))?.toFixed(1)||'—';let recent=document.getElementById('recentList');recent.innerHTML=last.length?last.map(m=>`<div class="card row"><div class="playerinfo"><b>${esc(m.playerName)} · ${m.position}</b><small>${fmt(m.date)} · ${esc(m.opponent)} · ${m.minutes} min</small></div><div class="score">${m.result.score.toFixed(1)}</div><span class="pill">${m.result.confidence}</span></div>`).join(''):'<div class="card empty"><b>Pas encore de match enregistré</b>Ajoute tes joueurs, puis saisis leurs premières évaluations.</div>';let positions=['9','10','12','13','11','14','15'];document.getElementById('leaders').innerHTML=positions.map(pos=>{let arr=db.players.map(p=>({p,ms:playerMatches(p.id,pos)})).filter(x=>x.ms.length).map(x=>({...x,score:avg(x.ms.map(m=>m.result.score))})).sort((a,b)=>b.score-a.score);return `<div class="card"><div class="row between"><b>Poste ${pos}</b><span class="tiny">${arr.length} joueur(s) évalué(s)</span></div>${arr.length?`<div class="row between" style="margin-top:8px"><span>${esc(arr[0].p.name)}</span><strong>${arr[0].score.toFixed(1)}/10</strong></div>`:'<div class="tiny" style="margin-top:8px">En attente de données</div>'}</div>`}).join('')}
+function renderRankings(){let pos=document.getElementById('rankPosition').value;let arr=db.players.map(p=>({p,ms:playerMatches(p.id,pos)})).filter(x=>x.ms.length).map(x=>({...x,score:avg(x.ms.map(m=>m.result.score)),recent:avg(x.ms.slice(0,5).map(m=>m.result.score))})).sort((a,b)=>b.score-a.score);document.getElementById('rankingList').innerHTML=arr.length?arr.map((x,i)=>`<div class="card row"><div class="avatar">${i+1}</div><div class="playerinfo"><b>${esc(x.p.name)}</b><small>${x.ms.length} match(s) · 5 derniers : ${x.recent.toFixed(1)}</small></div><div class="score">${x.score.toFixed(1)}</div></div>`).join(''):'<div class="card empty">Pas encore d’évaluation pour ce poste.</div>';let starts=[],subs=[];db.matches.filter(m=>m.position===pos).forEach(m=>(m.status==='Titulaire'?starts:subs).push(m.result.score));document.getElementById('statusCompare').innerHTML=`<div class="grid"><div class="stat"><strong>${avg(starts)?.toFixed(1)||'—'}</strong><span>TITULAIRES (${starts.length})</span></div><div class="stat"><strong>${avg(subs)?.toFixed(1)||'—'}</strong><span>REMPLAÇANTS (${subs.length})</span></div></div>`}
+function exportCSV(){let rows=[['Date','Adversaire','Joueur','Poste','Minutes','Statut','Note','Fiabilité','Occasions']];db.matches.forEach(m=>rows.push([m.date,m.opponent,m.playerName,m.position,m.minutes,m.status,m.result.score,m.result.confidence,m.result.opps]));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\n');download('rugby-performance-evaluations.csv','text/csv;charset=utf-8', '\ufeff'+csv)}
+function exportBackup(){download('rugby-performance-sauvegarde.json','application/json',JSON.stringify(db,null,2))}
+function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.players)||!Array.isArray(x.matches))throw 0;if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;db=x;persist();renderDashboard();alert('Sauvegarde importée.')}catch{alert('Fichier de sauvegarde invalide.')}};r.readAsText(f);e.target.value=''}
+function download(name,type,content){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function clearAll(){if(confirm('Effacer définitivement toutes les données enregistrées sur cet appareil ?')){db={players:[],matches:[]};persist();renderDashboard();alert('Données effacées.')}}
+function fmt(d){return d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR'):'—'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderDashboard();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
