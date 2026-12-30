@@ -1,24 +1,18 @@
-# Rugby Performance — version initiale
+# Rugby Performance
 
-## Ce que contient cette version
-- Gestion de l'effectif (ajout/modification/suppression des joueurs).
-- Saisie des évaluations par match, joueur, poste, temps de jeu et statut.
-- Notes par familles de postes, classements, moyenne de saison et cinq dernières évaluations.
+Application web mobile de suivi des performances rugby.
+
+## Fichiers à publier
+Mettre les quatre fichiers de ce dossier à la racine du dépôt GitHub :
+- `index.html`
+- `manifest.webmanifest`
+- `sw.js`
+- `README.md`
+
+## Fonctions
+- Gestion des joueurs et des postes.
+- Saisie des évaluations par match.
+- Notes indicatives, fiabilité et classements par poste.
 - Export CSV, sauvegarde JSON et impression PDF.
-- Stockage local sur l'appareil et mode application installable (PWA).
 
-## Important
-Cette version stocke les données dans le navigateur de l'appareil. Elle ne synchronise pas encore automatiquement l'iPhone et l'ordinateur. Utiliser l'export/import de sauvegarde pour transférer les données. La synchronisation cloud sera ajoutée dans une prochaine étape.
-
-Les pondérations sont des réglages initiaux, à valider avec le staff. Les scores affichent un niveau de fiabilité. Les franchissements et plaquages subis sont conservés comme contexte et ne donnent pas de points automatiques. Les poids sont normalisés sur les domaines disponibles. Les règles de discipline et les seuils de fiabilité devront être calibrés avec les analyses vidéo réelles.
-
-## Installation sur iPhone
-1. Publier le contenu de ce dossier sur un hébergement HTTPS (par exemple GitHub Pages).
-2. Ouvrir l'adresse publiée dans Safari sur l'iPhone.
-3. Appuyer sur Partager, puis « Sur l'écran d'accueil », puis Ajouter.
-4. Lancer Rugby Performance depuis la nouvelle icône.
-
-## Fichiers
-- index.html : application.
-- manifest.webmanifest : paramètres d'installation.
-- sw.js : cache hors ligne.
+Les données sont stockées localement dans le navigateur de l'appareil. Il faut exporter une sauvegarde JSON pour les transférer vers un autre appareil.
